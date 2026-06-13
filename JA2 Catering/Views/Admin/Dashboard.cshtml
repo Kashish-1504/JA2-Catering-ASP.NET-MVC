@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h2>Admin Dashboard 👑</h2>
+
+    <hr />
+
+    <div class="list-group">
+        <a asp-controller="Food" asp-action="Index" class="list-group-item list-group-item-action">
+            🍽 Manage Food
+        </a>
+
+        <a asp-controller="Event" asp-action="Index" class="list-group-item list-group-item-action">
+            🎉 Manage Events
+        </a>
+
+        <a asp-controller="Order" asp-action="AllOrders" class="list-group-item list-group-item-action">
+            📦 View Orders
+        </a>
+    </div>
+</div>

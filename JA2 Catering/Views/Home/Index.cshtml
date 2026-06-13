@@ -1,0 +1,333 @@
+﻿@model JA2Catering.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    :root {
+        --primary-blue: #2563EB;
+        --dark-blue: #1D4ED8;
+        --bg-light: #F8FAFC;
+        --text-dark: #111827;
+        --text-light: #6B7280;
+        --white: #FFFFFF;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom right, #ffffff, #f8fafc, #eef2ff);
+        color: #111827;
+    }
+
+    /* HERO */
+    .hero {
+        width: 100%;
+        height: 90vh;
+        position: relative;
+        background: linear-gradient(rgba(0,0,0,0.58), rgba(0,0,0,0.58)), url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+    }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 6px 20px rgba(0,0,0,0.35);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: rgba(255,255,255,0.92);
+        }
+
+    .btn-main {
+        background: linear-gradient(135deg, #2563EB, #1D4ED8);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(37,99,235,0.28);
+        transition: 0.3s ease;
+    }
+
+        .btn-main:hover {
+            transform: translateY(-3px);
+        }
+
+    .btn-outline-light {
+        border: 2px solid rgba(255,255,255,0.8);
+        color: white;
+        padding: 14px 28px;
+        border-radius: 30px;
+        text-decoration: none;
+        margin-left: 10px;
+        transition: 0.3s ease;
+    }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: #111827;
+        }
+
+    /* SEARCH */
+    .menu-tools {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .search-box {
+        display: flex;
+        max-width: 700px;
+        margin: auto;
+        border-radius: 40px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px 18px;
+            border: none;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 0 24px;
+        }
+
+    /* CATEGORY */
+    .categories {
+        margin-top: 18px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cat-btn {
+        padding: 9px 18px;
+        border-radius: 25px;
+        background: white;
+        text-decoration: none;
+        color: #111827;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+        transition: 0.3s;
+    }
+
+        .cat-btn:hover {
+            background: #2563EB;
+            color: white;
+        }
+
+    /* FOOD CARD */
+    .food-card-new {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        transition: 0.35s ease;
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+        .food-card-new:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 45px rgba(37,99,235,0.14);
+        }
+
+    .food-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .food-content {
+        padding: 18px;
+    }
+
+    .price {
+        color: #2563EB;
+        font-weight: 700;
+    }
+
+    .desc {
+        font-size: 14px;
+        color: #6B7280;
+        margin: 8px 0 16px;
+    }
+
+    /* BADGE */
+    .badge-category {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    /* WISHLIST */
+    .btn-wishlist {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        color: #ef4444;
+        border-radius: 50%;
+        font-size: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+        .btn-wishlist:hover {
+            background: #EF4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+    /* ORDER BUTTON */
+    .btn-order {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background: #111827;
+        color: white;
+        padding: 12px;
+        border-radius: 10px;
+        text-decoration: none;
+        transition: 0.3s ease;
+    }
+
+        .btn-order:hover {
+            background: #2563EB;
+        }
+</style>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Extraordinary Taste,<br /> Delivered & Catered</h1>
+        <p>JA2 Catering brings delicious food to your events</p>
+
+        <div style="margin-top:20px;">
+            <a asp-controller="Food" asp-action="Index" class="btn-main">Order Meals</a>
+            <a asp-controller="Home" asp-action="Explore" class="btn-outline-light">Explore</a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOD -->
+<div class="container mt-5">
+    <h2 class="text-center">Our Menu</h2>
+
+    <div class="menu-tools">
+        <form method="get" asp-action="Index" class="search-box">
+            <input type="text" name="search" placeholder="Search food..." />
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="categories">
+            <a href="?category=All" class="cat-btn">All</a>
+            <a href="?category=Italian" class="cat-btn">Italian</a>
+            <a href="?category=Indian" class="cat-btn">Indian</a>
+            <a href="?category=Chinese" class="cat-btn">Chinese</a>
+            <a href="?category=Dessert" class="cat-btn">Dessert</a>
+        </div>
+    </div>
+
+    <div class="row">
+        @foreach (var food in Model.Foods)
+        {
+            <div class="col-md-4">
+                <div class="food-card-new">
+
+                    <span class="badge-category">@food.Category</span>
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Wishlist" asp-action="Add"
+                           asp-route-id="@food.Id"
+                           class="btn-wishlist">♡</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login"
+                           class="btn-wishlist">♡</a>
+                    }
+
+                    <img src="@(food.ImageUrl ?? "/images/default-food.jpg")" class="food-img" />
+
+                    <div class="food-content">
+                        <div class="d-flex justify-content-between">
+                            <h5>@food.Name</h5>
+                            <span class="price">₹@food.Price</span>
+                        </div>
+
+                        <p class="desc">
+                            @(string.IsNullOrEmpty(food.Description) ? "Delicious food item." : food.Description)
+                        </p>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Cart" asp-action="Add"
+                               asp-route-id="@food.Id"
+                               class="btn-order">+ Add to Order</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login"
+                               class="btn-order">Login to Order</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- EVENTS -->
+<div class="container mt-5">
+    <h2 class="text-center">Events</h2>
+
+    <div class="row">
+        @foreach (var ev in Model.Events)
+        {
+            <div class="col-md-4">
+                <div class="food-card-new">
+
+                    <!-- ✅ IMAGE ADDED -->
+                    <img src="@(ev.ImageUrl ?? "/images/default-event.jpg")"
+                         class="img-fluid"
+                         style="height:200px; width:100%; object-fit:cover;" />
+
+                    <div class="food-content">
+                        <h4>@ev.Name</h4>
+                        <p>@ev.Description</p>
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>

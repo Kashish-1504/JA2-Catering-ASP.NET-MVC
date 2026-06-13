@@ -1,0 +1,360 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using JA2Catering.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - JA2 Catering</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: fixed; /* 🔥 change this */
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 22px;
+            color: #2563eb !important;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin-right: 15px;
+            color: #333 !important;
+            transition: 0.3s;
+        }
+        body {
+    padding-top: 80px; /* adjust if needed */
+}
+            .nav-link:hover {
+                color: #2563eb !important;
+            }
+
+        .btn-login {
+            border: 1px solid #2563eb;
+            color: #2563eb;
+            border-radius: 20px;
+            padding: 6px 15px;
+            margin-right: 10px;
+        }
+
+        .btn-register {
+            background: #2563eb;
+            color: white;
+            border-radius: 20px;
+            padding: 6px 15px;
+        }
+
+            .btn-register:hover {
+                background: #1d4ed8;
+            }
+
+        .footer {
+            background: #111827;
+            color: white;
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+            .footer h4.logo {
+                color: #2563EB;
+                font-weight: bold;
+            }
+
+            .footer h5 {
+                margin-bottom: 15px;
+            }
+
+            .footer a {
+                display: block;
+                color: #9CA3AF;
+                text-decoration: none;
+                margin-bottom: 8px;
+            }
+
+                .footer a:hover {
+                    color: white;
+                }
+
+        .social-icons a {
+            font-size: 20px;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .footer hr {
+            border-color: #374151;
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            color: #9CA3AF;
+        }
+
+            .footer-bottom a {
+                margin-left: 15px;
+                color: #9CA3AF;
+            }
+
+                .footer-bottom a:hover {
+                    color: white;
+                }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-right: 10px;
+            color: #111;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+            .nav-icon:hover {
+                color: #2563EB;
+                transform: scale(1.2);
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                🍽️ JA2 Catering
+            </a>
+
+            <!-- Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+
+                    <!-- Home -->
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+
+                    <!-- ✅ FIXED MENU -->
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Food" asp-action="Index">Menu</a>
+                    </li>
+
+                    <!-- ✅ FIXED EVENTS -->
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Event" asp-action="Index">
+                            Event Catering
+                        </a>
+                    </li>
+
+                    <!-- ❤️ Wishlist Icon -->
+                    <li class="nav-item ms-3">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <a asp-controller="Wishlist" asp-action="Index" class="nav-icon">
+                                ❤️
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="nav-icon">
+                                ❤️
+                            </a>
+                        }
+                    </li>
+
+                    <!-- 🛒 Cart Icon -->
+                    <li class="nav-item ms-3">
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <a asp-controller="Cart" asp-action="Index" class="nav-icon">
+                                🛒
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="nav-icon">
+                                🛒
+                            </a>
+                        }
+                    </li>
+
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item ms-3">
+                            <a asp-controller="Booking" asp-action="MyBookings" class="nav-link">
+                                My Bookings
+                            </a>
+                        </li>
+                    }
+
+                    <!-- AUTH -->
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item ms-3">
+                            <span class="nav-link">Hi, @User.Identity.Name 👋</span>
+                        </li>
+
+                        <form asp-controller="Account" asp-action="Logout" method="post"
+                              class="d-inline" onsubmit="return confirmLogout();">
+
+                            <button type="submit" class="btn btn-dark rounded-pill px-3">
+                                Logout
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <li class="nav-item ms-3">
+                            <a class="btn btn-dark rounded-pill px-3"
+                               asp-controller="Account" asp-action="Login">
+                                Sign In
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+
+                <!-- LEFT -->
+                <div class="col-md-3">
+                    <h4 class="logo">JA2</h4>
+                    <p>
+                        Elevating dining experiences through exceptional catering and curated daily
+                        meals crafted with passion and premium ingredients.
+                    </p>
+                </div>
+
+                <!-- SERVICES -->
+                <div class="col-md-3">
+                    <h5>Services</h5>
+
+                    <a asp-controller="Food" asp-action="Index">
+                        Lunch Deliveries
+                    </a>
+
+                    <a asp-controller="Food" asp-action="Index">
+                        Dinner Plans
+                    </a>
+
+                    <a asp-controller="Event" asp-action="Index" asp-route-category="Wedding">
+                        Wedding Catering
+                    </a>
+
+                    <a asp-controller="Event" asp-action="Index" asp-route-category="Corporate">
+                        Corporate Events
+                    </a>
+                </div>
+
+                <!-- COMPANY -->
+                <div class="col-md-3">
+                    <h5>Company</h5>
+
+                    <a asp-controller="Home" asp-action="About">
+                        About Us
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Chefs">
+                        Our Chefs
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Contact">
+                        Contact
+                    </a>
+
+                    <a asp-controller="Home" asp-action="FAQ">
+                        FAQ
+                    </a>
+                </div>
+
+                
+            </div>
+
+            <hr />
+
+            <div class="footer-bottom">
+                <p>© 2026 JA2 Catering. All rights reserved.</p>
+
+                <div>
+                    <a asp-controller="Home" asp-action="Privacy">
+                        Privacy Policy
+                    </a>
+
+                    <a asp-controller="Home" asp-action="Terms">
+                        Terms of Service
+                    </a>
+                </div>
+            </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
+<script>
+    function confirmLogout() {
+        return confirm("Are you sure you want to logout?");
+    }
+</script>

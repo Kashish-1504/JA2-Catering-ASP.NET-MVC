@@ -1,0 +1,85 @@
+﻿@{
+    ViewData["Title"] = "Booking Success";
+}
+
+<style>
+    .success-container {
+        text-align: center;
+        margin-top: 80px;
+    }
+
+    .success-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        display: inline-block;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .success-icon {
+        font-size: 60px;
+        color: #22c55e;
+        margin-bottom: 15px;
+    }
+
+    .success-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .success-text {
+        color: #6b7280;
+        margin-bottom: 25px;
+    }
+
+    .btn-home {
+        background: #2563EB;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+        margin-right: 10px;
+    }
+
+        .btn-home:hover {
+            background: #1d4ed8;
+        }
+
+    .btn-bookings {
+        background: #f1f5f9;
+        color: #111;
+        padding: 10px 20px;
+        border-radius: 10px;
+        text-decoration: none;
+    }
+</style>
+
+<div class="success-container">
+    <div class="success-card">
+
+        <!-- ✅ ICON -->
+        <div class="success-icon">✅</div>
+
+        <!-- ✅ TITLE -->
+        <div class="success-title">Booking Confirmed!</div>
+
+        <!-- ✅ MESSAGE -->
+        <p class="success-text">
+            Your event has been successfully booked.
+            Our team will contact you shortly for further details.
+        </p>
+
+        <!-- ✅ BUTTONS -->
+        <a asp-controller="Home" asp-action="Index" class="btn-home">
+            Go Home
+        </a>
+
+        <a asp-controller="Booking" asp-action="MyBookings" class="btn-bookings">
+            View My Bookings
+        </a>
+
+    </div>
+</div>

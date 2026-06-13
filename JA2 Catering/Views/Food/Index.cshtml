@@ -1,0 +1,282 @@
+﻿@model IEnumerable<JA2Catering.Models.Food>
+
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to bottom right, #f8fafc, #eef2ff, #ffffff);
+        color: #111827;
+    }
+
+    /* CARD */
+    .food-card {
+        background: white;
+        border-radius: 22px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        overflow: hidden;
+        margin: 18px 0;
+        transition: 0.35s ease;
+        position: relative;
+    }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 50px rgba(37,99,235,0.14);
+        }
+
+    .food-img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+    }
+
+    /* CATEGORY BADGE */
+    .food-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: rgba(255,255,255,0.95);
+        padding: 7px 14px;
+        border-radius: 25px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #111827;
+        box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    /* WISHLIST */
+    .btn-wishlist {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 46px;
+        height: 46px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        color: #ef4444;
+        border-radius: 50%;
+        font-size: 18px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-wishlist:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.08);
+        }
+
+    /* CONTENT */
+    .food-content {
+        padding: 18px;
+    }
+
+    .food-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .food-desc {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 12px;
+    }
+
+    .food-price {
+        color: #2563EB;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    /* CART BUTTON */
+    .btn-cart {
+        width: 100%;
+        margin-top: 14px;
+        background: linear-gradient(135deg,#111827,#000000);
+        color: white;
+        padding: 12px;
+        border-radius: 12px;
+        text-align: center;
+        display: block;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s ease;
+    }
+
+        .btn-cart:hover {
+            background: linear-gradient(135deg,#2563EB,#1D4ED8);
+            transform: translateY(-2px);
+        }
+
+    /* SEARCH */
+    .menu-tools {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .search-box {
+        display: flex;
+        max-width: 760px;
+        margin: auto;
+        border-radius: 50px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 15px 35px rgba(37,99,235,0.08);
+    }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 22px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            background: linear-gradient(135deg,#2563EB,#1D4ED8);
+            color: white;
+            border: none;
+            padding: 0 24px;
+            font-size: 18px;
+        }
+
+    /* CATEGORIES */
+    .categories {
+        margin-top: 18px;
+    }
+
+    .cat-btn {
+        margin: 6px;
+        padding: 9px 18px;
+        border-radius: 30px;
+        background: white;
+        color: #2563EB;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        transition: 0.3s ease;
+    }
+
+        .cat-btn:hover {
+            background: linear-gradient(135deg,#2563EB,#1D4ED8);
+            color: white;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="container mt-5">
+    <h2 class="text-center">Our Menu</h2>
+
+    <!-- ✅ ADMIN ADD BUTTON -->
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="text-end mb-3">
+            <a asp-controller="Food" asp-action="Create" class="btn btn-primary">
+                + Add New Food
+            </a>
+        </div>
+    }
+
+    <!-- 🔍 SEARCH + CATEGORY -->
+    <div class="menu-tools">
+        <form method="get" asp-action="Index" class="search-box">
+            <input type="text" name="search" placeholder="Search food..." />
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="categories">
+            <a href="?category=All" class="cat-btn">All</a>
+            <a href="?category=Indian" class="cat-btn">Indian</a>
+            <a href="?category=Italian" class="cat-btn">Italian</a>
+            <a href="?category=Chinese" class="cat-btn">Chinese</a>
+            <a href="?category=Dessert" class="cat-btn">Dessert</a>
+
+        </div>
+    </div>
+
+    <!-- 🍽 FOOD LIST -->
+    <div class="row">
+        @foreach (var food in Model)
+        {
+            <div class="col-md-4">
+                <div class="food-card">
+
+                    <!-- 🏷 CATEGORY -->
+                    <span class="food-badge">@food.Category</span>
+
+                    <!-- ❤️ Wishlist -->
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <a asp-controller="Wishlist" asp-action="Add"
+                           asp-route-id="@food.Id"
+                           class="btn-wishlist">♡</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login"
+                           class="btn-wishlist">♡</a>
+                    }
+
+                    <img src="@(food.ImageUrl ?? "/images/default-food.jpg")" class="food-img" />
+
+                    <div class="food-content">
+                        <div class="d-flex justify-content-between">
+                            <span class="food-title">@food.Name</span>
+                            <span class="food-price">₹@food.Price</span>
+                        </div>
+
+                        <!-- ✅ DESCRIPTION -->
+                        <p class="food-desc">
+                            @(string.IsNullOrEmpty(food.Description) ? "Delicious and freshly prepared meal." : food.Description)
+                        </p>
+
+                        <!-- 🛒 CART -->
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Cart" asp-action="Add"
+                               asp-route-id="@food.Id"
+                               class="btn-cart">
+                                + Add to Order
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login"
+                               class="btn-cart">
+                                Login to Order
+                            </a>
+                        }
+
+                        <!-- 🔥 ADMIN BUTTONS (UNCHANGED) -->
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="mt-2 d-flex gap-2">
+                                <a asp-controller="Food" asp-action="Edit"
+                                   asp-route-id="@food.Id"
+                                   class="btn btn-warning btn-sm">Edit</a>
+
+                                <a asp-controller="Food" asp-action="Details"
+                                   asp-route-id="@food.Id"
+                                   class="btn btn-info btn-sm">Details</a>
+
+                                <a asp-controller="Food" asp-action="Delete"
+                                   asp-route-id="@food.Id"
+                                   class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        }
+                    </div>
+
+                </div>
+            </div>
+        }
+    </div>
+</div>

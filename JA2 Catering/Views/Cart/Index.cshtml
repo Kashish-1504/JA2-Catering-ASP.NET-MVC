@@ -1,0 +1,137 @@
+﻿@model List<CartItem>
+
+@{
+    ViewData["Title"] = "Cart";
+}
+
+<style>
+    .cart-container {
+        padding: 40px;
+        background: #f0f4f8;
+        min-height: 100vh;
+    }
+
+    .cart-card {
+        background: white;
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .cart-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+    .cart-details {
+        flex: 1;
+    }
+
+    .price {
+        color: #2563EB;
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .btn-remove {
+        background: #ef4444;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-size: 0.9rem;
+    }
+
+        .btn-remove:hover {
+            background: #dc2626;
+        }
+
+    .total-container {
+        text-align: right;
+        margin-top: 20px;
+    }
+
+    .empty-cart {
+        text-align: center;
+        font-size: 1.2rem;
+        color: #6b7280;
+    }
+
+    .qty-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 5px;
+    }
+
+        .qty-box a {
+            background: #2563EB;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .qty-box span {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+</style>
+
+<div class="cart-container">
+    <h2 class="mb-4">🛒 Your Cart</h2>
+
+    @{
+        decimal total = 0;
+    }
+
+    @foreach (var item in Model)
+    {
+        total += item.Price * item.Quantity;
+
+        <div class="cart-card d-flex align-items-center justify-content-between">
+
+            <!-- IMAGE -->
+            <img src="@item.ImageUrl"
+                 alt="@item.FoodName"
+                 style="width:80px;height:80px;border-radius:10px;object-fit:cover;" />
+
+            <!-- DETAILS -->
+            <div style="flex:1; margin-left:15px;">
+                <h5>@item.FoodName</h5>
+                <p class="price">₹@item.Price</p>
+
+                <!-- ✅ QUANTITY CONTROLS -->
+                <div class="qty-box">
+                    <a asp-action="Decrease" asp-route-id="@item.Id">➖</a>
+                    <span>@item.Quantity</span>
+                    <a asp-action="Increase" asp-route-id="@item.Id">➕</a>
+                </div>
+            </div>
+
+            <!-- REMOVE BUTTON -->
+            <a asp-controller="Cart" asp-action="Remove"
+               asp-route-id="@item.Id"
+               class="btn-remove">
+                Remove
+            </a>
+
+        </div>
+    }
+
+        <div class="total-container">
+            <h4>Total: ₹@total</h4>
+            <a asp-controller="Checkout" asp-action="Index" class="btn btn-primary mt-2">
+                Checkout
+            </a>
+        </div>
+   
+</div>

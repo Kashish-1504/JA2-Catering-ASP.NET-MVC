@@ -1,0 +1,113 @@
+﻿@model List<WishlistItem>
+
+@{
+    ViewData["Title"] = "Wishlist";
+}
+
+<style>
+    .wishlist-container {
+        padding: 40px;
+        background: #f8fafc;
+        min-height: 100vh;
+    }
+
+    .wishlist-title {
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    /* CARD */
+    .wishlist-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+        .wishlist-card:hover {
+            transform: translateY(-6px);
+        }
+
+    .wishlist-img img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* CONTENT */
+    .wishlist-content {
+        padding: 15px;
+    }
+
+    .price {
+        color: #2563EB;
+        font-weight: bold;
+    }
+
+    /* BUTTONS */
+    .btn-remove {
+        background: #ef4444;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    .btn-cart {
+        background: #22c55e;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-size: 14px;
+    }
+</style>
+
+<div class="wishlist-container">
+    <h2 class="wishlist-title">❤️ Your Wishlist</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="wishlist-card">
+
+                        <!-- IMAGE -->
+                        <div class="wishlist-img">
+                            <img src="@(item.ImageUrl ?? "/images/default-food.jpg")" />
+                        </div>
+
+                        <!-- CONTENT -->
+                        <div class="wishlist-content">
+                            <h5>@item.FoodName</h5>
+                            <p class="price">₹@item.Price</p>
+
+                            <div class="d-flex justify-content-between">
+                                <!-- MOVE TO CART -->
+                                <a href="/Cart/Add?id=@item.FoodId" class="btn-cart">
+                                    Add to Cart
+                                </a>
+
+                                <!-- REMOVE -->
+                                <a asp-controller="Wishlist" asp-action="Remove"
+                                   asp-route-id="@item.Id"
+                                   class="btn-remove">
+                                    Remove
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p>No items in wishlist</p>
+    }
+</div>

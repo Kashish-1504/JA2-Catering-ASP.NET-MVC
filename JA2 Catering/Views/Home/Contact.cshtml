@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Contact";
+}
+
+<style>
+    .contact-hero {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1521305916504-4a1121188589') center/cover;
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+    }
+
+    .contact-box {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+</style>
+
+<div class="contact-hero">
+    <h1>Contact Us</h1>
+    <p>We’d love to hear from you</p>
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 contact-box">
+
+            <form>
+                <input class="form-control mb-3" placeholder="Your Name" />
+                <input class="form-control mb-3" placeholder="Email" />
+                <textarea class="form-control mb-3" placeholder="Message"></textarea>
+
+                <button class="btn btn-primary w-100">
+                    Send Message
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+﻿@model List<JA2Catering.Models.Order>
+
+<h2>All Orders (Admin)</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Total Items</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Id</td>
+
+                <td>@order.UserId</td>
+
+                <td>
+                    @order.Items.Sum(i => i.Quantity)
+                </td>
+
+                <td>@order.Status</td>
+
+                <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>

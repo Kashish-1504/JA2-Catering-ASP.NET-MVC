@@ -1,0 +1,94 @@
+﻿@model JA2Catering.Models.Booking
+
+<h2>Book Event</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Create" method="post">
+
+    <!-- HIDDEN -->
+    <input type="hidden" asp-for="EventName" />
+    <input type="hidden" asp-for="PackageName" />
+    <input type="hidden" asp-for="Price" />
+
+    <div class="mb-3">
+        <label>Event</label>
+        <input asp-for="EventName" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Package</label>
+        <input asp-for="PackageName" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Full Name</label>
+        <input asp-for="FullName" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input asp-for="PhoneNumber" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Guests</label>
+        <input asp-for="Guests" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input asp-for="EventDate" type="date" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>Time</label>
+        <select asp-for="EventTime" class="form-control">
+            <option value="">Select Time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Address</label>
+        <input asp-for="Address" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label>City</label>
+        <input asp-for="City" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Pincode</label>
+        <input asp-for="Pincode" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Special Request</label>
+        <textarea asp-for="SpecialRequest" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Price" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Confirm Booking
+    </button>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
